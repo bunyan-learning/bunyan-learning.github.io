@@ -5,195 +5,483 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07111f">
-<meta name="description" content="Bunyan - تطبيق ذكي لتعلم اللغات من الصفر. تعلم الكلمات والجمل والتعبيرات خطوة بخطوة.">
+<meta name="description" content="Bunyan - تطبيق ذكي لتعلم اللغات من الصفر.">
 <title>Bunyan | AI Language Learning</title>
 <link rel="icon" type="image/png" href="bunyan-icon.png">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-font-family:Arial,sans-serif;
-background:#07111f;
-color:#f4f8fc;
-line-height:1.8
-}
-a{text-decoration:none;color:inherit}
-.container{width:90%;max-width:1150px;margin:auto}
-
-header{
-position:sticky;top:0;z-index:100;
-background:rgba(7,17,31,.95);
-backdrop-filter:blur(12px);
-border-bottom:1px solid rgba(255,255,255,.08)
-}
-nav{
-min-height:76px;display:flex;
-align-items:center;justify-content:space-between;gap:20px
-}
-.brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:bold}
-.brand-icon{
-width:45px;height:45px;border-radius:12px;
-overflow:hidden;background:#10243a
-}
-.brand-icon img{width:100%;height:100%;object-fit:contain}
-nav ul{display:flex;align-items:center;gap:25px;list-style:none}
-nav ul a{color:#b7c4d5;font-size:14px;transition:.3s}
-nav ul a:hover{color:#25d8c0}
-.nav-button{
-background:#13bba8;color:#06151d;padding:10px 20px;
-border-radius:9px;font-weight:bold;font-size:14px
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.hero{
-min-height:610px;display:flex;align-items:center;
-text-align:center;padding:75px 0;
-background:radial-gradient(ellipse at 50% 20%,rgba(20,184,166,.16),transparent 55%)
+html {
+  scroll-behavior: smooth;
 }
-.hero-content{max-width:760px;margin:auto}
-.hero-logo{
-width:125px;height:125px;margin:0 auto 25px;
-border-radius:28px;overflow:hidden;background:#10243a;
-box-shadow:0 15px 50px rgba(20,184,166,.18)
-}
-.hero-logo img{width:100%;height:100%;object-fit:contain}
-.tag{
-display:inline-block;color:#25d8c0;
-border:1px solid rgba(37,216,192,.3);
-background:rgba(37,216,192,.08);
-padding:5px 15px;border-radius:30px;font-size:13px;margin-bottom:18px
-}
-.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.35;margin-bottom:18px}
-.hero h1 span{color:#20cdb7}
-.hero p{color:#aab9cb;font-size:17px;max-width:620px;margin:0 auto 30px}
-.buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:13px}
-.button{
-display:inline-block;padding:13px 25px;border-radius:10px;
-font-weight:bold;transition:.3s
-}
-.primary{background:#17c5b0;color:#06151d}
-.primary:hover{background:#36e0ca;transform:translateY(-3px)}
-.secondary{border:1px solid #34465b;color:#e7edf5}
-.secondary:hover{border-color:#20cdb7}
 
-/* App showcase */
+body {
+  font-family: Arial, sans-serif;
+  background: #07111f;
+  color: #f4f8fc;
+  line-height: 1.8;
+}
 
-.showcase{
-background:#0a1727;
-padding:85px 0;
-overflow:hidden
+a {
+  text-decoration: none;
+  color: inherit;
 }
-.section-title{text-align:center;margin-bottom:45px}
-.section-title h2{font-size:32px;margin-bottom:10px}
-.section-title p{color:#9cacc0}
 
-.showcase-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:35px;
-align-items:center;
-max-width:900px;
-margin:auto
+.container {
+  width: 90%;
+  max-width: 1150px;
+  margin: auto;
 }
-.shot{
-text-align:center;
-background:#101f32;
-border:1px solid rgba(255,255,255,.08);
-border-radius:22px;
-padding:24px;
-transition:.3s
+
+/* Navigation */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(7,17,31,.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,.08);
 }
-.shot:hover{
-transform:translateY(-5px);
-border-color:rgba(32,205,183,.5)
+
+nav {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
-.shot img{
-display:block;
-width:100%;
-max-width:290px;
-height:auto;
-max-height:570px;
-object-fit:contain;
-margin:0 auto 20px;
-border-radius:13px;
-background:#fff
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 23px;
+  font-weight: bold;
 }
-.shot h3{font-size:20px;margin-bottom:5px}
-.shot p{font-size:14px;color:#aab9cb}
+
+.brand-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #10243a;
+}
+
+.brand-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+nav ul {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  list-style: none;
+}
+
+nav ul a {
+  color: #b7c4d5;
+  font-size: 14px;
+  transition: .3s;
+}
+
+nav ul a:hover {
+  color: #25d8c0;
+}
+
+.nav-button {
+  background: #13bba8;
+  color: #06151d;
+  padding: 10px 20px;
+  border-radius: 9px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* Hero */
+
+.hero {
+  min-height: 610px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  padding: 75px 0;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(20,184,166,.16), transparent 55%);
+}
+
+.hero-content {
+  max-width: 760px;
+  margin: auto;
+}
+
+.hero-logo {
+  width: 125px;
+  height: 125px;
+  margin: 0 auto 25px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #10243a;
+  box-shadow: 0 15px 50px rgba(20,184,166,.18);
+}
+
+.hero-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.tag {
+  display: inline-block;
+  color: #25d8c0;
+  border: 1px solid rgba(37,216,192,.3);
+  background: rgba(37,216,192,.08);
+  padding: 5px 15px;
+  border-radius: 30px;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 6vw, 58px);
+  line-height: 1.35;
+  margin-bottom: 18px;
+}
+
+.hero h1 span {
+  color: #20cdb7;
+}
+
+.hero p {
+  color: #aab9cb;
+  font-size: 17px;
+  max-width: 620px;
+  margin: 0 auto 30px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.button {
+  display: inline-block;
+  padding: 13px 25px;
+  border-radius: 10px;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.primary {
+  background: #17c5b0;
+  color: #06151d;
+}
+
+.primary:hover {
+  background: #36e0ca;
+  transform: translateY(-3px);
+}
+
+.secondary {
+  border: 1px solid #34465b;
+  color: #e7edf5;
+}
+
+.secondary:hover {
+  border-color: #20cdb7;
+}
+
+/* App Screenshots */
+
+.showcase {
+  background: #0a1727;
+  padding: 85px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.section-title p {
+  color: #9cacc0;
+}
+
+/* Two-column fixed gallery */
+
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.shot {
+  min-width: 0;
+  text-align: center;
+  background: #101f32;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 18px;
+  padding: 20px;
+  transition: .3s;
+}
+
+.shot:hover {
+  transform: translateY(-4px);
+  border-color: rgba(32,205,183,.5);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: 450px;
+  object-fit: contain;
+  margin: 0 auto 17px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.shot h3 {
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.shot p {
+  font-size: 13px;
+  color: #aab9cb;
+}
 
 /* Features */
 
-.features{background:#07111f}
-.cards{
-display:grid;grid-template-columns:repeat(3,1fr);gap:22px
+.features {
+  background: #07111f;
 }
-.card{
-background:#101f32;border:1px solid rgba(255,255,255,.07);
-padding:30px 25px;border-radius:17px;transition:.3s
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
 }
-.card:hover{transform:translateY(-5px);border-color:rgba(32,205,183,.5)}
-.card-icon{
-width:48px;height:48px;display:flex;align-items:center;
-justify-content:center;background:rgba(32,205,183,.12);
-border-radius:13px;color:#25d8c0;font-size:23px;margin-bottom:17px
+
+.card {
+  background: #101f32;
+  border: 1px solid rgba(255,255,255,.07);
+  padding: 30px 25px;
+  border-radius: 17px;
+  transition: .3s;
 }
-.card h3{font-size:20px;margin-bottom:10px}
-.card p{color:#aab9cb;font-size:14px}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(32,205,183,.5);
+}
+
+.card-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(32,205,183,.12);
+  border-radius: 13px;
+  color: #25d8c0;
+  font-size: 23px;
+  margin-bottom: 17px;
+}
+
+.card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #aab9cb;
+  font-size: 14px;
+}
 
 /* Steps */
 
-.steps{
-display:grid;grid-template-columns:repeat(3,1fr);
-gap:25px;text-align:center
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  text-align: center;
 }
-.step-number{
-width:48px;height:48px;border-radius:50%;
-background:#16bda9;color:#06151d;
-display:flex;align-items:center;justify-content:center;
-font-size:20px;font-weight:bold;margin:0 auto 15px
+
+.step-number {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #16bda9;
+  color: #06151d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: bold;
+  margin: 0 auto 15px;
 }
-.step h3{margin-bottom:8px}
-.step p{color:#aab9cb;font-size:14px}
+
+.step h3 {
+  margin-bottom: 8px;
+}
+
+.step p {
+  color: #aab9cb;
+  font-size: 14px;
+}
 
 /* Download */
 
-.download{
-background:radial-gradient(ellipse at center,rgba(20,184,166,.15),transparent 65%),#0a1727;
-text-align:center
+.download {
+  background:
+    radial-gradient(ellipse at center, rgba(20,184,166,.15), transparent 65%),
+    #0a1727;
+  text-align: center;
 }
-.download h2{font-size:35px;margin-bottom:12px}
-.download p{color:#aab9cb;margin-bottom:25px}
+
+.download h2 {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.download p {
+  color: #aab9cb;
+  margin-bottom: 25px;
+}
 
 /* FAQ */
 
-.faq{max-width:800px;margin:auto}
-.faq-item{
-background:#101f32;border:1px solid rgba(255,255,255,.07);
-padding:22px;border-radius:12px;margin-bottom:13px
+.faq {
+  max-width: 800px;
+  margin: auto;
 }
-.faq-item h3{font-size:17px;margin-bottom:7px}
-.faq-item p{color:#aab9cb;font-size:14px}
 
-section{padding:85px 0}
-
-footer{
-border-top:1px solid rgba(255,255,255,.08);
-padding:30px 0;text-align:center;color:#8999ad;font-size:13px
+.faq-item {
+  background: #101f32;
+  border: 1px solid rgba(255,255,255,.07);
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 13px;
 }
-footer strong{color:#20cdb7}
 
-@media(max-width:750px){
-nav{flex-wrap:wrap;padding:13px 0}
-nav ul{width:100%;justify-content:center;gap:17px;flex-wrap:wrap}
-nav ul a{font-size:12px}
-.nav-button{display:none}
-.cards,.steps,.showcase-grid{grid-template-columns:1fr}
-.hero{min-height:auto;padding:65px 0}
-section{padding:65px 0}
-.section-title h2,.download h2{font-size:27px}
-.hero p{font-size:15px}
-.shot{padding:18px}
-.shot img{max-width:260px;max-height:520px}
+.faq-item h3 {
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.faq-item p {
+  color: #aab9cb;
+  font-size: 14px;
+}
+
+/* Footer */
+
+section {
+  padding: 85px 0;
+}
+
+footer {
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding: 30px 0;
+  text-align: center;
+  color: #8999ad;
+  font-size: 13px;
+}
+
+footer strong {
+  color: #20cdb7;
+}
+
+/* Mobile */
+
+@media (max-width: 750px) {
+  nav {
+    flex-wrap: wrap;
+    padding: 13px 0;
+  }
+
+  nav ul {
+    width: 100%;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  nav ul a {
+    font-size: 12px;
+  }
+
+  .nav-button {
+    display: none;
+  }
+
+  .cards,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  /* Keep screenshots side by side on mobile */
+
+  .showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .shot {
+    padding: 9px;
+    border-radius: 12px;
+  }
+
+  .shot img {
+    height: 260px;
+    margin-bottom: 10px;
+  }
+
+  .shot h3 {
+    font-size: 14px;
+  }
+
+  .shot p {
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 65px 0;
+  }
+
+  section {
+    padding: 65px 0;
+  }
+
+  .section-title h2,
+  .download h2 {
+    font-size: 27px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
 }
 </style>
 </head>
@@ -203,6 +491,7 @@ section{padding:65px 0}
 <header>
 <div class="container">
 <nav>
+
 <a href="#" class="brand">
 <span class="brand-icon">
 <img src="bunyan-icon.png" alt="Bunyan">
@@ -219,11 +508,14 @@ section{padding:65px 0}
 </ul>
 
 <a class="nav-button" href="#download">ابدأ الآن</a>
+
 </nav>
 </div>
 </header>
 
 <main>
+
+<!-- Hero -->
 
 <div class="hero">
 <div class="container hero-content">
@@ -242,9 +534,11 @@ section{padding:65px 0}
 </p>
 
 <div class="buttons">
-<a href="https://github.com/mohamaedniya1234-ship-it/bunyan-app./releases/download/v1.0.0/Bunyan-1.0.0.1.apk" class="button primary">
+<a href="https://github.com/mohamaedniya1234-ship-it/bunyan-app./releases/download/v1.0.0/Bunyan-1.0.0.1.apk"
+class="button primary">
 تحميل التطبيق
 </a>
+
 <a href="#showcase" class="button secondary">
 اكتشف التطبيق
 </a>
@@ -261,26 +555,56 @@ section{padding:65px 0}
 <div class="section-title">
 <span class="tag">داخل التطبيق</span>
 <h2>اكتشف Bunyan من الداخل</h2>
-<p>واجهة بسيطة ومنظمة تساعدك على بدء رحلتك في تعلم اللغة.</p>
+<p>تعرّف على واجهات التطبيق وأقسام التعلم.</p>
 </div>
 
 <div class="showcase-grid">
 
-<div class="shot">
-<img src="bunyan-home.jpg" alt="الشاشة الرئيسية لتطبيق Bunyan">
-<h3>أقسام التعلم</h3>
-<p>اكتشف الكلمات والجمل وأساسيات اللغة وأسرار النطق.</p>
-</div>
+<!-- Home screen -->
 
 <div class="shot">
-<img src="bunyan-splash.jpg" alt="شاشة البداية لتطبيق Bunyan">
+<img src="bunyan-home.jpg"
+alt="الشاشة الرئيسية لتطبيق Bunyan"
+loading="lazy">
+<h3>أقسام التعلم</h3>
+<p>اكتشف أقسام التطبيق وابدأ رحلتك اللغوية.</p>
+</div>
+
+<!-- Splash screen -->
+
+<div class="shot">
+<img src="bunyan-splash.jpg"
+alt="شاشة البداية لتطبيق Bunyan"
+loading="lazy">
 <h3>مرحباً بك في Bunyan</h3>
-<p>ابدأ رحلتك مع Bunyan AI Language Learning.</p>
+<p>AI Language Learning.</p>
+</div>
+
+<!-- Words and sentences -->
+
+<div class="shot">
+<img src="bunyan-words.jpg"
+alt="قسم الكلمات والجمل في تطبيق Bunyan"
+loading="lazy">
+<h3>الكلمات والجمل</h3>
+<p>تعلم المفردات ومعانيها من خلال الصور والأمثلة.</p>
+</div>
+
+<!-- Quiz -->
+
+<div class="shot">
+<img src="bunyan-quiz.jpg"
+alt="قسم اختبر معلوماتك في تطبيق Bunyan"
+loading="lazy">
+<h3>اختبر معلوماتك</h3>
+<p>اختبر ما تعلمته من خلال الأسئلة والاختيارات.</p>
 </div>
 
 </div>
 </div>
 </section>
+
+<!-- Features -->
 
 <section class="features" id="features">
 <div class="container">
@@ -306,13 +630,15 @@ section{padding:65px 0}
 
 <div class="card">
 <div class="card-icon">🎯</div>
-<h3>تعلم منظم</h3>
-<p>ابدأ من الأساسيات وتقدم تدريجياً لبناء حصيلة لغوية أفضل.</p>
+<h3>اختبر معلوماتك</h3>
+<p>راجع ما تعلمته من خلال الأسئلة والاختيارات المتاحة داخل التطبيق.</p>
 </div>
 
 </div>
 </div>
 </section>
+
+<!-- How to start -->
 
 <section id="how">
 <div class="container">
@@ -346,6 +672,8 @@ section{padding:65px 0}
 </div>
 </section>
 
+<!-- Download -->
+
 <section class="download" id="download">
 <div class="container">
 
@@ -353,17 +681,22 @@ section{padding:65px 0}
 <p>حمّل التطبيق وابدأ في بناء مهاراتك اللغوية.</p>
 
 <div class="buttons">
-<a href="https://github.com/mohamaedniya1234-ship-it/bunyan-app./releases/download/v1.0.0/Bunyan-1.0.0.1.apk" class="button primary">
+
+<a href="https://github.com/mohamaedniya1234-ship-it/bunyan-app./releases/download/v1.0.0/Bunyan-1.0.0.1.apk"
+class="button primary">
 تحميل Bunyan APK
 </a>
 
-<a href="https://github.com/mohamaedniya1234-ship-it/bunyan-app./releases/latest" class="button secondary">
+<a href="https://github.com/mohamaedniya1234-ship-it/bunyan-app./releases/latest"
+class="button secondary">
 GitHub Releases
 </a>
-</div>
 
 </div>
+</div>
 </section>
+
+<!-- FAQ -->
 
 <section id="faq">
 <div class="container">
