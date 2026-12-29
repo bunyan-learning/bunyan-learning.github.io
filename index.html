@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07111f">
-<meta name="description" content="Bunyan - تطبيق ذكي لتعلم اللغات من الصفر.">
+<meta name="description" content="Bunyan - AI Language Learning">
 <title>Bunyan | AI Language Learning</title>
 <link rel="icon" type="image/png" href="bunyan-icon.png">
 
@@ -16,9 +16,7 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   font-family: Arial, sans-serif;
@@ -77,7 +75,6 @@ nav {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  display: block;
 }
 
 nav ul {
@@ -93,9 +90,7 @@ nav ul a {
   transition: .3s;
 }
 
-nav ul a:hover {
-  color: #25d8c0;
-}
+nav ul a:hover { color: #25d8c0; }
 
 .nav-button {
   background: #13bba8;
@@ -114,8 +109,11 @@ nav ul a:hover {
   align-items: center;
   text-align: center;
   padding: 75px 0;
-  background:
-    radial-gradient(ellipse at 50% 20%, rgba(20,184,166,.16), transparent 55%);
+  background: radial-gradient(
+    ellipse at 50% 20%,
+    rgba(20,184,166,.16),
+    transparent 55%
+  );
 }
 
 .hero-content {
@@ -137,7 +135,6 @@ nav ul a:hover {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  display: block;
 }
 
 .tag {
@@ -152,14 +149,12 @@ nav ul a:hover {
 }
 
 .hero h1 {
-  font-size: clamp(34px, 6vw, 58px);
+  font-size: clamp(34px,6vw,58px);
   line-height: 1.35;
   margin-bottom: 18px;
 }
 
-.hero h1 span {
-  color: #20cdb7;
-}
+.hero h1 span { color: #20cdb7; }
 
 .hero p {
   color: #aab9cb;
@@ -198,11 +193,9 @@ nav ul a:hover {
   color: #e7edf5;
 }
 
-.secondary:hover {
-  border-color: #20cdb7;
-}
+.secondary:hover { border-color: #20cdb7; }
 
-/* App Screenshots */
+/* App Gallery */
 
 .showcase {
   background: #0a1727;
@@ -219,22 +212,21 @@ nav ul a:hover {
   margin-bottom: 10px;
 }
 
-.section-title p {
-  color: #9cacc0;
-}
-
-/* Two-column fixed gallery */
+.section-title p { color: #9cacc0; }
 
 .showcase-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2,minmax(0,1fr));
   gap: 25px;
-  max-width: 900px;
+  max-width: 950px;
   margin: auto;
+  align-items: stretch;
 }
 
 .shot {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
   text-align: center;
   background: #101f32;
   border: 1px solid rgba(255,255,255,.08);
@@ -251,33 +243,31 @@ nav ul a:hover {
 .shot img {
   display: block;
   width: 100%;
-  max-width: 300px;
-  height: 450px;
+  height: 490px;
   object-fit: contain;
-  margin: 0 auto 17px;
+  margin: 0 auto 16px;
   border-radius: 12px;
   background: #fff;
 }
 
 .shot h3 {
   font-size: 19px;
+  margin-top: auto;
   margin-bottom: 5px;
 }
 
 .shot p {
-  font-size: 13px;
+  font-size: 14px;
   color: #aab9cb;
 }
 
 /* Features */
 
-.features {
-  background: #07111f;
-}
+.features { background: #07111f; }
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3,1fr);
   gap: 22px;
 }
 
@@ -321,7 +311,7 @@ nav ul a:hover {
 
 .steps {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3,1fr);
   gap: 25px;
   text-align: center;
 }
@@ -340,9 +330,7 @@ nav ul a:hover {
   margin: 0 auto 15px;
 }
 
-.step h3 {
-  margin-bottom: 8px;
-}
+.step h3 { margin-bottom: 8px; }
 
 .step p {
   color: #aab9cb;
@@ -353,7 +341,7 @@ nav ul a:hover {
 
 .download {
   background:
-    radial-gradient(ellipse at center, rgba(20,184,166,.15), transparent 65%),
+    radial-gradient(ellipse at center,rgba(20,184,166,.15),transparent 65%),
     #0a1727;
   text-align: center;
 }
@@ -393,11 +381,7 @@ nav ul a:hover {
   font-size: 14px;
 }
 
-/* Footer */
-
-section {
-  padding: 85px 0;
-}
+section { padding: 85px 0; }
 
 footer {
   border-top: 1px solid rgba(255,255,255,.08);
@@ -407,11 +391,9 @@ footer {
   font-size: 13px;
 }
 
-footer strong {
-  color: #20cdb7;
-}
+footer strong { color: #20cdb7; }
 
-/* Mobile */
+/* Responsive */
 
 @media (max-width: 750px) {
   nav {
@@ -426,62 +408,68 @@ footer strong {
     flex-wrap: wrap;
   }
 
-  nav ul a {
-    font-size: 12px;
-  }
+  nav ul a { font-size: 12px; }
 
-  .nav-button {
-    display: none;
-  }
-
-  .cards,
-  .steps {
-    grid-template-columns: 1fr;
-  }
-
-  /* Keep screenshots side by side on mobile */
-
-  .showcase-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .shot {
-    padding: 9px;
-    border-radius: 12px;
-  }
-
-  .shot img {
-    height: 260px;
-    margin-bottom: 10px;
-  }
-
-  .shot h3 {
-    font-size: 14px;
-  }
-
-  .shot p {
-    font-size: 11px;
-    line-height: 1.6;
-  }
+  .nav-button { display: none; }
 
   .hero {
     min-height: auto;
     padding: 65px 0;
   }
 
-  section {
-    padding: 65px 0;
-  }
+  section { padding: 65px 0; }
 
   .section-title h2,
   .download h2 {
     font-size: 27px;
   }
 
-  .hero p {
-    font-size: 15px;
+  .hero p { font-size: 15px; }
+
+  .cards,
+  .steps {
+    grid-template-columns: 1fr;
   }
+
+  /* Two screenshots side by side */
+
+  .showcase-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+  }
+
+  .shot {
+    padding: 10px;
+    border-radius: 13px;
+  }
+
+  .shot img {
+    height: 310px;
+    margin-bottom: 12px;
+    border-radius: 9px;
+  }
+
+  .shot h3 {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .shot p {
+    font-size: 11px;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 380px) {
+  .showcase-grid { gap: 8px; }
+
+  .shot { padding: 7px; }
+
+  .shot img { height: 270px; }
+
+  .shot h3 { font-size: 13px; }
+
+  .shot p { font-size: 10px; }
 }
 </style>
 </head>
@@ -515,8 +503,6 @@ footer strong {
 
 <main>
 
-<!-- Hero -->
-
 <div class="hero">
 <div class="container hero-content">
 
@@ -535,19 +521,15 @@ footer strong {
 
 <div class="buttons">
 <a href="https://github.com/mohamaedniya1234-ship-it/bunyan-app./releases/download/v1.0.0/Bunyan-1.0.0.1.apk"
-class="button primary">
-تحميل التطبيق
-</a>
+class="button primary">تحميل التطبيق</a>
 
-<a href="#showcase" class="button secondary">
-اكتشف التطبيق
-</a>
+<a href="#showcase" class="button secondary">اكتشف التطبيق</a>
 </div>
 
 </div>
 </div>
 
-<!-- App Screenshots -->
+<!-- App Gallery -->
 
 <section class="showcase" id="showcase">
 <div class="container">
@@ -560,42 +542,26 @@ class="button primary">
 
 <div class="showcase-grid">
 
-<!-- Home screen -->
-
 <div class="shot">
-<img src="bunyan-home.jpg"
-alt="الشاشة الرئيسية لتطبيق Bunyan"
-loading="lazy">
+<img src="bunyan-home.jpg" alt="الشاشة الرئيسية لتطبيق Bunyan" loading="lazy">
 <h3>أقسام التعلم</h3>
 <p>اكتشف أقسام التطبيق وابدأ رحلتك اللغوية.</p>
 </div>
 
-<!-- Splash screen -->
-
 <div class="shot">
-<img src="bunyan-splash.jpg"
-alt="شاشة البداية لتطبيق Bunyan"
-loading="lazy">
+<img src="bunyan-splash.jpg" alt="شاشة البداية لتطبيق Bunyan" loading="lazy">
 <h3>مرحباً بك في Bunyan</h3>
 <p>AI Language Learning.</p>
 </div>
 
-<!-- Words and sentences -->
-
 <div class="shot">
-<img src="bunyan-words.jpg"
-alt="قسم الكلمات والجمل في تطبيق Bunyan"
-loading="lazy">
+<img src="bunyan-words.jpg" alt="قسم الكلمات والجمل" loading="lazy">
 <h3>الكلمات والجمل</h3>
 <p>تعلم المفردات ومعانيها من خلال الصور والأمثلة.</p>
 </div>
 
-<!-- Quiz -->
-
 <div class="shot">
-<img src="bunyan-quiz.jpg"
-alt="قسم اختبر معلوماتك في تطبيق Bunyan"
-loading="lazy">
+<img src="bunyan-quiz.jpg" alt="قسم اختبر معلوماتك" loading="lazy">
 <h3>اختبر معلوماتك</h3>
 <p>اختبر ما تعلمته من خلال الأسئلة والاختيارات.</p>
 </div>
@@ -603,8 +569,6 @@ loading="lazy">
 </div>
 </div>
 </section>
-
-<!-- Features -->
 
 <section class="features" id="features">
 <div class="container">
@@ -638,8 +602,6 @@ loading="lazy">
 </div>
 </section>
 
-<!-- How to start -->
-
 <section id="how">
 <div class="container">
 
@@ -672,8 +634,6 @@ loading="lazy">
 </div>
 </section>
 
-<!-- Download -->
-
 <section class="download" id="download">
 <div class="container">
 
@@ -683,20 +643,14 @@ loading="lazy">
 <div class="buttons">
 
 <a href="https://github.com/mohamaedniya1234-ship-it/bunyan-app./releases/download/v1.0.0/Bunyan-1.0.0.1.apk"
-class="button primary">
-تحميل Bunyan APK
-</a>
+class="button primary">تحميل Bunyan APK</a>
 
 <a href="https://github.com/mohamaedniya1234-ship-it/bunyan-app./releases/latest"
-class="button secondary">
-GitHub Releases
-</a>
+class="button secondary">GitHub Releases</a>
 
 </div>
 </div>
 </section>
-
-<!-- FAQ -->
 
 <section id="faq">
 <div class="container">
